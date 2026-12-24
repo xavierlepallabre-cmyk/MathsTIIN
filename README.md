@@ -1,4 +1,4 @@
-# Maths TIIN v0.4
+# Maths TIIN v0.4.5
 
 Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
@@ -6,19 +6,28 @@ Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
 Permettre un entraînement court, progressif et autonome sur les outils mathématiques réellement mobilisés en Bac Pro TIIN : calcul numérique, nombres relatifs, fractions, puissances de 10, conversions, proportionnalité, pourcentages, formules, équations, géométrie, Pythagore/trigonométrie et lecture de données.
 
+## Corrections v0.4.5
+
+- **Téléphone** : les fiches de cours ne débordent plus de l'écran ; le choix du thème, du niveau et du format est replié pour laisser la place à la question.
+- **Maîtrise par niveau** : thème = 40 % niveau 1 + 30 % niveau 2 + 30 % niveau 3. Aucun gain si la correction était affichée. Niveau global calculé sur les 13 thèmes.
+- **Niveau conseillé** : « S'entraîner » ouvre le premier niveau non acquis (moins de 60 %).
+- **Test de départ** : une saisie illisible n'est plus comptée fausse, bouton « Je ne sais pas », liste complète des thèmes à retravailler.
+- **Style impersonnel** : consignes à l'infinitif.
+- La progression déjà enregistrée est convertie automatiquement.
+
 ## Nouveautés v0.4 — points de difficulté
 
 Ajouts ciblés sur les questions les moins réussies du test de positionnement national de seconde professionnelle (DEPP, 2025) :
 
 - **Nouveau thème « Décimaux et droite graduée »** (placé après Fractions) : fraction ↔ décimal (0,7 = 7/10), comparaison de décimaux (0,8 > 0,75), lecture d’une graduation, zoom entre deux décimaux, lecture de manomètre, radiamètre analogique et jauge de cuve. Fiche de cours, schéma manipulable et exercices interactifs.
-- **Nouveau format « Repère les données utiles »** : énoncé en environnement nucléaire avec des informations parasites ; l’élève sélectionne seulement les données nécessaires au calcul.
+- **Nouveau format « Repérer les données utiles »** : énoncé en environnement nucléaire avec des informations parasites ; l’élève sélectionne seulement les données nécessaires au calcul.
 - **Exercices ciblés** : règle des signes sur trois facteurs, carré ≠ double (a², 7², E = k × a²), substitution dans la formule du volume d’un cône.
 - Signe moins typographique (−) dans tous les énoncés.
 
 ## Nouveautés v0.3 — interactivité
 
 - **Schémas à manipuler** dans chaque fiche de cours (`sims.js`) : curseurs et boutons qui recalculent en direct (cuve fractionnée, droite graduée, convertisseur de préfixes, débit de pompe, dose = débit × temps, triangle de la loi d’Ohm, balance d’équation, cuve cylindrique, triangle rectangle déformable, curseurs sur une courbe).
-- **Nouveaux formats d’exercices** (`interactifs.js`) : trouve l’erreur, remets dans l’ordre, touche le schéma, choisis la bonne réponse. Sélecteur « Format » : mélange, calcul ou interactif.
+- **Nouveaux formats d’exercices** (`interactifs.js`) : trouver l’erreur, remettre dans l’ordre, toucher le schéma, choisir la bonne réponse. Sélecteur « Format » : mélange, calcul ou interactif.
 - **Correction animée** : les étapes de la correction apparaissent une à une.
 - **Défis** (`outils.js`) : calcul mental en 60 s avec record sur l’appareil, échauffement de 5 exercices.
 - **Boîte à outils** accessible partout : convertisseur (longueur, surface, volume, débit, temps, dose, débit de dose, activité, puissance, pression) et calculatrice de formules.
@@ -74,7 +83,7 @@ Le système graphique reprend volontairement les codes de Nucléa TIIN : bleu `#
 
 ## Données de progression
 
-La maîtrise affichée est un indicateur d'entraînement, pas une note scolaire. Une bonne réponse fait progresser l'indicateur ; une erreur le fait légèrement redescendre. Le bilan peut être copié en texte pour être transmis volontairement à l'enseignant.
+La maîtrise affichée est un indicateur d'entraînement, pas une note scolaire. Une bonne réponse fait progresser le niveau travaillé et les niveaux inférieurs ; une erreur fait légèrement redescendre le niveau travaillé. Le bilan peut être copié en texte pour être transmis volontairement à l'enseignant.
 
 ---
 

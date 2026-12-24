@@ -13,7 +13,7 @@
 
  const SIMS=[
  // 0 — Calcul numérique : priorités
- {titre:'Change les nombres, ajoute ou retire les parenthèses',mount(el){
+ {titre:'Changer les nombres, ajouter ou retirer les parenthèses',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('a','a =',1,20,1,7)}${slider('b','b =',1,12,1,3)}${slider('c','c =',1,12,1,4)}</div>
   <div class="sim-toggle" role="group"><button type="button" data-p="0" class="active">a + b × c</button><button type="button" data-p="1">(a + b) × c</button></div>
   <div class="sim-steps" id="out"></div>`;
@@ -21,7 +21,7 @@
   const q=wire(el,['a','b','c'],run);el.querySelectorAll('[data-p]').forEach(bt=>bt.onclick=()=>{par=+bt.dataset.p;el.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('active',x===bt));run({a:+q('a').value,b:+q('b').value,c:+q('c').value})});
  }},
  // 1 — Relatifs : variation sur une droite graduée
- {titre:'Déplace la température initiale et la température finale',mount(el){
+ {titre:'Déplacer la température initiale et la température finale',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('ti','Initiale :',-20,40,1,25,'°C')}${slider('tf','Finale :',-20,40,1,-4,'°C')}</div><svg class="cv sim-svg" viewBox="0 0 600 150" id="g"></svg><div class="sim-result" id="out"></div>`;
   const X=v=>40+(v+20)*520/60;
   wire(el,['ti','tf'],({ti,tf})=>{let g=arr+`<line x1="30" y1="95" x2="575" y2="95" class="cv-line"/>`;for(let v=-20;v<=40;v+=5)g+=`<line x1="${X(v)}" y1="88" x2="${X(v)}" y2="102" class="cv-line"/><text x="${X(v)}" y="122" text-anchor="middle" class="${v===0?'cv-tb':'cv-small'}">${sg(v)}</text>`;
@@ -32,7 +32,7 @@
    el.querySelector('#out').innerHTML=`ΔT = finale − initiale = ${sg(tf)} − (${sg(ti)}) = <b>${sgp(d)} °C</b> <span class="sim-tag ${d<0?'bad':d>0?'ok':''}">${d<0?'baisse':d>0?'hausse':'pas de variation'}</span>`});
  }},
  // 2 — Fractions : cuve
- {titre:'Règle le découpage de la cuve et le nombre de parts remplies',mount(el){
+ {titre:'Régler le découpage de la cuve et le nombre de parts remplies',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('d','Dénominateur :',2,12,1,4)}${slider('n','Numérateur :',0,12,1,3)}${slider('cap','Capacité :',100,1000,50,200,'L')}</div><div class="sim-row"><svg class="cv sim-svg sim-tank" viewBox="0 0 200 260" id="g"></svg><div class="sim-result big" id="out"></div></div>`;
   wire(el,['d','n','cap'],({d,n,cap},q)=>{if(n>d){n=d;q('n').value=d;q('nV').textContent=d}q('n').max=d;
    const H=220,y0=20;let g=`<rect x="40" y="${y0}" width="120" height="${H}" rx="8" class="cv-frame"/>`;
@@ -42,7 +42,7 @@
    el.querySelector('#out').innerHTML=`<div class="frac"><span>${n}</span><span>${d}</span></div><p>${nf(cap)} × ${n} ÷ ${d} = <b>${nf(cap*n/d,1)} L</b></p><p class="muted">soit ${nf(n/d*100,1)} % de la cuve</p>`});
  }},
  // 3 — Puissances de 10 : convertisseur de préfixes
- {titre:'Choisis une valeur, un préfixe de départ et un préfixe d’arrivée',mount(el){
+ {titre:'Choisir une valeur, un préfixe de départ et un préfixe d’arrivée',mount(el){
   const P=[['G',9],['M',6],['k',3],['',0],['m',-3],['µ',-6],['n',-9]];
   el.innerHTML=`<div class="sim-ctls">${slider('v','Valeur :',1,500,1,25)}<label class="sim-ctl"><span>Unité</span><select id="u"><option value="Sv">Sv (dose)</option><option value="Bq">Bq (activité)</option><option value="W">W (puissance)</option></select></label></div>
   <div class="prefix-row" id="from"></div><div class="prefix-row to" id="to"></div><div class="sim-result" id="out"></div>`;
@@ -55,14 +55,14 @@
   el.querySelector('#v').oninput=draw;el.querySelector('#u').onchange=draw;draw();
  }},
  // 4 — Conversions : débit
- {titre:'Fais varier le débit de la pompe et observe les conversions',mount(el){
+ {titre:'Faire varier le débit de la pompe et observer les conversions',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('q','Débit :',5,300,5,30,'L/min')}${slider('V','Cuve :',1,20,1,6,'m³')}</div><div class="sim-chain" id="out"></div>`;
   wire(el,['q','V'],({q,V})=>{const t=V*1000/q;el.querySelector('#out').innerHTML=`
    <div><b>${nf(q)} L/min</b></div><i>× 60</i><div><b>${nf(q*60)} L/h</b></div><i>÷ 1 000</i><div class="hl"><b>${nf(q*60/1000)} m³/h</b></div>
    <div class="sim-chain-full">Temps pour remplir ${V} m³ = ${nf(V*1000)} L ÷ ${nf(q)} L/min = <b>${nf(t,1)} min</b> ≈ <b>${Math.floor(t/60)} h ${String(Math.round(t%60)).padStart(2,'0')} min</b></div>`});
  }},
  // 5 — Proportionnalité : dose = débit × temps
- {titre:'Règle le débit de dose et la durée : la dose suit une droite',mount(el){
+ {titre:'Régler le débit de dose et la durée : la dose suit une droite',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('k','Débit de dose :',5,100,5,40,'µSv/h')}${slider('t','Durée :',0,4,0.25,1.5,'h')}</div><svg class="cv sim-svg" viewBox="0 0 600 240" id="g"></svg><div class="sim-result" id="out"></div>`;
   wire(el,['k','t'],({k,t})=>{const X=x=>60+x*125,Y=y=>210-y*0.45;let g=arr+`<line x1="60" y1="210" x2="580" y2="210" class="cv-line" marker-end="url(#sArrI)"/><line x1="60" y1="210" x2="60" y2="15" class="cv-line" marker-end="url(#sArrI)"/>`;
    for(let x=0;x<=4;x++)g+=`<text x="${X(x)}" y="230" text-anchor="middle" class="cv-small">${x} h</text>`;for(let y=100;y<=400;y+=100)g+=`<line x1="60" y1="${Y(y)}" x2="575" y2="${Y(y)}" class="cv-grid"/><text x="52" y="${Y(y)+4}" text-anchor="end" class="cv-small">${y}</text>`;
@@ -70,14 +70,14 @@
    el.querySelector('#g').innerHTML=g;el.querySelector('#out').innerHTML=`Dose = ${k} µSv/h × ${nf(t)} h = <b>${nf(k*t)} µSv</b> = ${nf(k*t/1000,4)} mSv · <span class="muted">doubler la durée double la dose</span>`});
  }},
  // 6 — Pourcentages : coefficient multiplicateur
- {titre:'Choisis une valeur de départ et un pourcentage de hausse ou de baisse',mount(el){
+ {titre:'Choisir une valeur de départ et un pourcentage de hausse ou de baisse',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('v','Valeur de départ :',20,500,10,120)}${slider('p','Évolution :',-60,60,5,-15,'%')}</div><svg class="cv sim-svg" viewBox="0 0 600 140" id="g"></svg><div class="sim-result" id="out"></div>`;
   wire(el,['v','p'],({v,p})=>{const c=1+p/100,f=v*c,W=v=>v/1000*520;const g=`<rect x="40" y="25" width="${W(v)}" height="34" rx="6" class="cv-brand"/><text x="${44+W(v)}" y="48" class="cv-tb">${nf(v)} (100 %)</text>
    <rect x="40" y="80" width="${W(f)}" height="34" rx="6" class="${p<0?'cv-bad':'cv-ok'}"/><text x="${44+W(f)}" y="103" class="cv-tb">${nf(f,2)} (${nf(100+p)} %)</text>`;
    el.querySelector('#g').innerHTML=g;el.querySelector('#out').innerHTML=`${p>=0?'Hausse':'Baisse'} de ${Math.abs(p)} % → coefficient <b>× ${nf(c,2)}</b> · ${nf(v)} × ${nf(c,2)} = <b>${nf(f,2)}</b>`});
  }},
  // 7 — Formules : loi d'Ohm
- {titre:'Touche la grandeur à calculer, puis règle les deux autres',mount(el){
+ {titre:'Toucher la grandeur à calculer, puis régler les deux autres',mount(el){
   el.innerHTML=`<div class="sim-row"><svg class="cv sim-svg sim-tri" viewBox="0 0 300 240" id="g"></svg><div class="sim-col"><div class="sim-ctls" id="ctl"></div><div class="sim-result big" id="out"></div></div></div>`;
   let cible='I';const val={U:230,R:23,I:10};
   const draw=()=>{const k=(x,cx,cy,big)=>`<g class="tri-key${cible===x?' on':''}" data-k="${x}"><circle cx="${cx}" cy="${cy}" r="34" class="tri-hit"/><text x="${cx}" y="${cy+14}" text-anchor="middle" class="cv-huge">${x}</text></g>`;
@@ -93,7 +93,7 @@
   draw();
  }},
  // 8 — Équations : balance
- {titre:'Fais les mêmes opérations des deux côtés pour isoler x',mount(el){
+ {titre:'Faire les mêmes opérations des deux côtés pour isoler x',mount(el){
   el.innerHTML=`<svg class="cv sim-svg" viewBox="0 0 600 200" id="g"></svg><div class="sim-actions" id="act"></div><div class="sim-result" id="out"></div>`;
   let a,b,c,x,etat;
   const neu=()=>{a=2+Math.floor(Math.random()*5);x=2+Math.floor(Math.random()*9);b=1+Math.floor(Math.random()*12);c=a*x+b;etat=0;draw()};
@@ -107,20 +107,20 @@
   neu();
  }},
  // 9 — Géométrie : cylindre
- {titre:'Règle le diamètre et la hauteur de la cuve cylindrique',mount(el){
+ {titre:'Régler le diamètre et la hauteur de la cuve cylindrique',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('D','Diamètre D :',0.4,2.4,0.1,1.2,'m')}${slider('h','Hauteur h :',0.5,3,0.1,2,'m')}</div><div class="sim-row"><svg class="cv sim-svg sim-cyl" viewBox="0 0 260 260" id="g"></svg><div class="sim-result big" id="out"></div></div>`;
   wire(el,['D','h'],({D,h})=>{const s=70,rx=D/2*s,H=h*s,cx=130,top=245-H;el.querySelector('#g').innerHTML=`<path d="M${cx-rx} ${top} L${cx-rx} 240 A${rx} 14 0 0 0 ${cx+rx} 240 L${cx+rx} ${top}" class="cv-shape-open"/><ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="14" class="cv-shape"/><line x1="${cx}" y1="${top}" x2="${cx+rx}" y2="${top}" class="cv-line-b"/><text x="${cx+rx/2}" y="${top-6}" text-anchor="middle" class="cv-tb cv-accent-t">R</text>`;
    const R=D/2,S=Math.PI*R*R,V=S*h;el.querySelector('#out').innerHTML=`<p>R = D ÷ 2 = <b>${nf(R)} m</b></p><p>S = π × R² = <b>${nf(S)} m²</b></p><p>V = S × h = <b>${nf(V)} m³</b></p><p class="hl">= <b>${nf(V*1000,0)} L</b></p>`});
  }},
  // 10 — Trigonométrie : triangle déformable
- {titre:'Fais varier l’angle α et la longueur de l’hypoténuse',mount(el){
+ {titre:'Faire varier l’angle α et la longueur de l’hypoténuse',mount(el){
   el.innerHTML=`<div class="sim-ctls">${slider('a','Angle α :',5,85,1,35,'°')}${slider('c','Hypoténuse :',1,6,0.5,4,'m')}</div><div class="sim-row"><svg class="cv sim-svg" viewBox="0 0 360 240" id="g"></svg><div class="sim-result" id="out"></div></div>`;
   wire(el,['a','c'],({a,c})=>{const r=a*Math.PI/180,adj=c*Math.cos(r),opp=c*Math.sin(r),k=300/6,x0=20,y0=220;const X=x0+adj*k,Y=y0-opp*k;
    el.querySelector('#g').innerHTML=`<path d="M${x0} ${y0} L${X} ${y0} L${X} ${Y} Z" class="cv-tri"/><path d="M${X-12} ${y0} L${X-12} ${y0-12} L${X} ${y0-12}" class="cv-line"/><path d="M${x0+34} ${y0} A34 34 0 0 0 ${x0+34*Math.cos(r)} ${y0-34*Math.sin(r)}" class="cv-arrow-a"/><text x="${x0+42}" y="${y0-8}" class="cv-tb cv-accent-t">α</text><text x="${(x0+X)/2}" y="${y0+16}" text-anchor="middle" class="cv-small">adj ${nf(adj,2)}</text><text x="${X+6}" y="${(y0+Y)/2}" class="cv-small">opp ${nf(opp,2)}</text>`;
    el.querySelector('#out').innerHTML=`<p>adjacent = ${nf(c)} × cos ${a}° = <b>${nf(adj,2)} m</b></p><p>opposé = ${nf(c)} × sin ${a}° = <b>${nf(opp,2)} m</b></p><p class="muted">cos α = ${nf(Math.cos(r),3)} · sin α = ${nf(Math.sin(r),3)} · tan α = ${nf(Math.tan(r),3)}</p><p class="muted">Pythagore : ${nf(adj,2)}² + ${nf(opp,2)}² = ${nf(adj*adj+opp*opp,2)} = ${nf(c)}² ✔</p>`});
  }},
  // 11 — Lecture de données : curseur sur une courbe
- {titre:'Déplace les deux repères pour lire les valeurs et la variation moyenne',mount(el){
+ {titre:'Déplacer les deux repères pour lire les valeurs et la variation moyenne',mount(el){
   const T=[0,5,10,15,20],Y=[20,32,48,61,68],f=t=>{const i=Math.min(3,Math.floor(t/5));return Y[i]+(Y[i+1]-Y[i])*(t-T[i])/5};
   el.innerHTML=`<div class="sim-ctls">${slider('t1','Repère 1 : t =',0,20,1,5,'min')}${slider('t2','Repère 2 : t =',0,20,1,15,'min')}</div><svg class="cv sim-svg" viewBox="0 0 600 252" id="g"></svg><div class="sim-result" id="out"></div>`;
   wire(el,['t1','t2'],({t1,t2})=>{const X=t=>60+t*25,Yp=v=>210-(v-10)*2.6;let g=arr+`<line x1="60" y1="210" x2="580" y2="210" class="cv-line" marker-end="url(#sArrI)"/><line x1="60" y1="210" x2="60" y2="15" class="cv-line" marker-end="url(#sArrI)"/>`;
@@ -128,9 +128,9 @@
    g+=`<polyline points="${T.map((t,i)=>X(t)+','+Yp(Y[i])).join(' ')}" class="cv-curve"/>`;
    [[t1,'cv-fill-brand'],[t2,'cv-fill-accent']].forEach(([t,c])=>{g+=`<line x1="${X(t)}" y1="210" x2="${X(t)}" y2="${Yp(f(t))}" class="cv-read"/><line x1="60" y1="${Yp(f(t))}" x2="${X(t)}" y2="${Yp(f(t))}" class="cv-read"/><circle cx="${X(t)}" cy="${Yp(f(t))}" r="7" class="${c}"/>`});
    g+=`<text x="580" y="246" text-anchor="end" class="cv-small">temps (min)</text><text x="66" y="14" class="cv-small">température (°C)</text>`;el.querySelector('#g').innerHTML=g;
-   const d=f(t2)-f(t1);el.querySelector('#out').innerHTML=`À ${t1} min : <b>${nf(f(t1),1)} °C</b> · à ${t2} min : <b>${nf(f(t2),1)} °C</b><br>${t1===t2?'Choisis deux instants différents.':`Variation moyenne = (${nf(f(t2),1)} − ${nf(f(t1),1)}) ÷ (${t2} − ${t1}) = <b>${sg(Number((d/(t2-t1)).toFixed(2)))} °C/min</b>`}`});
+   const d=f(t2)-f(t1);el.querySelector('#out').innerHTML=`À ${t1} min : <b>${nf(f(t1),1)} °C</b> · à ${t2} min : <b>${nf(f(t2),1)} °C</b><br>${t1===t2?'Choisir deux instants différents.':`Variation moyenne = (${nf(f(t2),1)} − ${nf(f(t1),1)}) ÷ (${t2} − ${t1}) = <b>${sg(Number((d/(t2-t1)).toFixed(2)))} °C/min</b>`}`});
  }} ,// 12 — Décimaux : droite graduée réglable
- {titre:'Choisis l’échelle et le nombre d’intervalles, puis déplace le point A',mount(el){
+ {titre:'Choisir l’échelle et le nombre d’intervalles, puis déplacer le point A',mount(el){
   el.innerHTML=`<div class="sim-ctls"><label class="sim-ctl"><span>Échelle</span><select id="sc"><option value="0,1">de 0 à 1</option><option value="2,3">de 2 à 3</option><option value="0.7,0.8">de 0,7 à 0,8 (zoom)</option><option value="20,30">radiamètre 20 → 30 µSv/h</option></select></label>${slider('n','Intervalles :',2,10,1,4)}${slider('k','Position de A :',0,10,1,3)}</div><svg class="cv sim-svg" viewBox="0 0 600 130" id="g"></svg><div class="sim-result" id="out"></div>`;
   const q=id=>el.querySelector('#'+id);
   const up=()=>{const [a,b]=q('sc').value.split(',').map(Number),n=+q('n').value;let k=+q('k').value;q('k').max=n;if(k>n){k=n;q('k').value=n}q('nV').textContent=n;q('kV').textContent=k;

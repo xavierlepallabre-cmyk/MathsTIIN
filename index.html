@@ -40,13 +40,13 @@
 <main id="main">
 <section id="parcours" class="panel">
   <div class="page-head">
-    <div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>01 · Progresser</p><h1>Ton parcours en maths</h1><p class="lead">Travaille thème par thème. Commence par les bases, puis passe aux calculs et aux situations en environnement nucléaire.</p></div>
+    <div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>01 · Progresser</p><h1>Parcours en maths</h1><p class="lead">Travailler thème par thème. Commencer par les bases, puis passer aux calculs et aux situations en environnement nucléaire.</p></div>
     <button class="btn btn-primary" id="startDiagnostic">Faire le test de départ</button>
   </div>
   <div class="summary-grid">
-    <article class="summary-card"><span>Niveau global</span><strong id="globalMastery">0 %</strong><small>calculé à partir de tes entraînements</small></article>
+    <article class="summary-card"><span>Niveau global</span><strong id="globalMastery">0 %</strong><small>calculé sur l’ensemble des 13 thèmes</small></article>
     <article class="summary-card"><span>Questions traitées</span><strong id="globalAttempts">0</strong><small>sur cet appareil</small></article>
-    <article class="summary-card"><span>À travailler en priorité</span><strong id="priorityTheme">Commence par un thème</strong><small id="priorityHint">Le parcours s’adapte à ta progression.</small></article>
+    <article class="summary-card"><span>À travailler en priorité</span><strong id="priorityTheme">Commencer par un thème</strong><small id="priorityHint">Le parcours s’adapte à la progression.</small></article>
   </div>
   <div class="defis">
     <article class="defi-card"><span class="defi-ico" aria-hidden="true">⏱</span><div><h2>Calcul mental · 60 s</h2><p id="mentalRecord">Pas encore de record</p></div><button class="btn btn-primary" id="startMental" type="button">Jouer</button></article>
@@ -57,10 +57,12 @@
 
 <section id="exercices" class="panel hidden">
   <div class="page-head">
-    <div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>02 · S’entraîner</p><h1>Exercices</h1><p class="lead">Choisis un thème et un niveau. Les valeurs changent à chaque nouvel exercice.</p></div>
+    <div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>02 · S’entraîner</p><h1>Exercices</h1><p class="lead">Choisir un thème et un niveau. Les valeurs changent à chaque nouvel exercice.</p></div>
   </div>
   <div class="exercise-layout">
     <aside class="card picker-card">
+      <button type="button" id="pickerToggle" class="picker-toggle" aria-expanded="false" aria-controls="pickerBody"><span id="pickerSummary"></span><b>Modifier</b></button>
+      <div id="pickerBody" class="picker-body">
       <h2>Thème</h2><div id="themePicker" class="theme-picker" role="radiogroup"></div>
       <h2>Niveau</h2><div id="levelPicker" class="level-picker" role="radiogroup">
         <button type="button" data-level="1" class="active" aria-checked="true"><b>1</b><span>Base</span><small>calcul direct</small></button>
@@ -72,13 +74,14 @@
         <button type="button" data-format="calc" aria-checked="false">Calcul</button>
         <button type="button" data-format="inter" aria-checked="false">Interactif</button>
       </div>
+      </div>
     </aside>
     <section class="card exercise-card" aria-live="polite">
       <div class="exercise-head"><div><span class="exercise-meta" id="exerciseMeta"></span><h2 id="exerciseTitle">Exercice</h2></div><div class="head-actions"><button class="btn btn-ghost" id="toCours" type="button">Revoir le cours</button><button class="btn btn-ghost" id="newExercise">Nouvel exercice</button></div></div>
       <div id="numBlock"><div id="exerciseVisual"></div>
       <p class="question" id="exerciseQuestion"></p>
       <form id="answerForm" novalidate>
-        <label for="answerInput">Ta réponse</label>
+        <label for="answerInput">Réponse</label>
         <div class="answer-row"><input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 12,5 ou 3/4"><span id="answerUnit" class="unit"></span><button class="btn btn-primary" type="submit">Valider</button></div>
         <p class="input-help">Fraction : touche « / ». Puissance de 10 : « ×10^ ». Exemples : 12,5 · 3/4 · 2,5×10^-3. Un arrondi correct (au moins 2 chiffres significatifs) est accepté.</p>
       </form>
@@ -98,8 +101,8 @@
 </section>
 
 <section id="progression" class="panel hidden">
-  <div class="page-head"><div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>04 · Suivre</p><h1>Progression</h1><p class="lead">Les données restent uniquement dans le navigateur de cet appareil. Aucun nom ni compte n’est nécessaire.</p></div><button id="resetProgress" class="btn btn-danger">Effacer ma progression</button></div>
-  <article class="card progress-overview"><div class="donut" id="progressDonut"><span id="progressPercent">0 %</span></div><div><h2>Vue d’ensemble</h2><p id="progressText">Commence quelques exercices pour construire ton profil.</p><button id="copyReport" type="button" class="btn btn-ghost">Copier mon bilan</button></div></article>
+  <div class="page-head"><div><p class="tag"><span class="bars"><i></i><i></i><i></i></span>04 · Suivre</p><h1>Progression</h1><p class="lead">Les données restent uniquement dans le navigateur de cet appareil. Aucun nom ni compte n’est nécessaire.</p></div><button id="resetProgress" class="btn btn-danger">Effacer la progression</button></div>
+  <article class="card progress-overview"><div class="donut" id="progressDonut"><span id="progressPercent">0 %</span></div><div><h2>Vue d’ensemble</h2><p id="progressText">Commencer quelques exercices pour construire le profil.</p><button id="copyReport" type="button" class="btn btn-ghost">Copier le bilan</button></div></article>
   <div id="progressList" class="progress-list"></div>
 </section>
 </main>
@@ -108,7 +111,7 @@
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="diagTitle">
     <div class="dialog-head"><div><p class="tag">Test de départ</p><h2 id="diagTitle">13 questions · une par thème</h2></div><button id="closeDiagnostic" class="icon-btn" type="button" aria-label="Fermer">×</button></div>
     <div id="diagIntro"><p>Ce test sert uniquement à repérer les thèmes à retravailler. Il n’y a pas de note enregistrée ni de classement.</p><button id="launchDiagnostic" class="btn btn-primary">Commencer</button></div>
-    <div id="diagRun" hidden><div class="diag-progress"><span id="diagCounter">1 / 13</span><div><i id="diagBar"></i></div></div><h3 id="diagTheme"></h3><div id="diagVisual"></div><p id="diagQuestion" class="question"></p><form id="diagForm"><label for="diagInput">Réponse</label><div class="answer-row"><input id="diagInput" type="text" inputmode="decimal" autocomplete="off"><span id="diagUnit" class="unit"></span><button class="btn btn-primary">Suivant</button></div></form></div>
+    <div id="diagRun" hidden><div class="diag-progress"><span id="diagCounter">1 / 13</span><div><i id="diagBar"></i></div></div><h3 id="diagTheme"></h3><div id="diagVisual"></div><p id="diagQuestion" class="question"></p><form id="diagForm"><label for="diagInput">Réponse</label><div class="answer-row"><input id="diagInput" type="text" inputmode="decimal" autocomplete="off"><span id="diagUnit" class="unit"></span><button class="btn btn-primary">Suivant</button></div></form><div id="diagFeedback" class="feedback bad" role="status" hidden></div><button type="button" id="diagSkip" class="btn btn-ghost diag-skip">Je ne sais pas</button></div>
     <div id="diagResult" hidden></div>
   </section>
 </div>
@@ -127,7 +130,7 @@
   </section>
 </div>
 
-<footer><div class="credits"><p><strong>Conception originale : Xavier Le Pallabre</strong></p><p>Ressource pédagogique développée à titre personnel, avec l'assistance d'outils d'intelligence artificielle.</p><p>© 2026 Xavier Le Pallabre — Attribution de l'auteur original à conserver lors des réutilisations et adaptations, conformément à la licence applicable (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>).</p></div><span>Maths TIIN v0.4.4 · progression enregistrée uniquement sur cet appareil</span></footer>
+<footer><div class="credits"><p><strong>Conception originale : Xavier Le Pallabre</strong></p><p>Ressource pédagogique développée à titre personnel, avec l'assistance d'outils d'intelligence artificielle.</p><p>© 2026 Xavier Le Pallabre — Attribution de l'auteur original à conserver lors des réutilisations et adaptations, conformément à la licence applicable (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>).</p></div><span>Maths TIIN v0.4.5 · progression enregistrée uniquement sur cet appareil</span></footer>
 <script src="keys.js"></script>
 <script src="exercises.js"></script>
 <script src="cours.js"></script>

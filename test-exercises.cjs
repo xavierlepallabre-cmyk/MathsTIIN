@@ -45,3 +45,25 @@ const covered = M.THEMES.map((_, t) => t).filter(t => X.kindsFor(t).length).leng
 if (M.ORDER.length !== M.THEMES.length || new Set(M.ORDER).size !== M.THEMES.length) fail('ORDER incomplet');
 const C = require('./cours.js'); if (C.length !== M.THEMES.length) fail('Fiches de cours manquantes');
 console.log(`OK — ${m} exercices interactifs générés (${covered}/${M.THEMES.length} thèmes couverts)`);
+
+// ---- Style impersonnel ----
+const TU = /(^|[^\p{L}])(tu|ton|ta|tes|toi|t’\p{L}+)(?=[^\p{L}]|$)/iu;
+for (let t = 0; t < M.THEMES.length; t++) for (let l = 1; l <= 3; l++) for (let i = 0; i < 60; i++) {
+  const e = M.generate(t, l), x = X.generate(t, l);
+  for (const s of [e.question, e.correction, ...e.hints, JSON.stringify(x)]) if (TU.test(s)) fail(`Tutoiement t${t} l${l} : ${s}`);
+}
+
+// ---- Maîtrise ----
+const P = require('./progress.js');
+for (let i = 0; i < 100; i++) P.record(0, 1, true);
+if (P.theme(0).mastery > 40.01) fail('Le niveau 1 seul ne doit pas dépasser 40 %');
+if (P.global() > 4) fail('Le niveau global doit porter sur tous les thèmes');
+if (P.nextLevel(0) !== 2) fail('Niveau conseillé attendu : 2');
+P.reset(); for (let i = 0; i < 20; i++) P.record(1, 1, true, 0);
+if (P.theme(1).mastery !== 0) fail('Correction affichée : aucun gain attendu');
+P.reset(); for (let i = 0; i < 60; i++) P.record(2, 3, true);
+if (P.theme(2).mastery < 99) fail('Le niveau 3 maîtrisé doit valider les niveaux inférieurs');
+const before = P.theme(2).lv.slice(); P.record(2, 2, false);
+if (!(P.theme(2).lv[1] < before[1]) || P.theme(2).lv[0] !== before[0]) fail('Une erreur ne doit toucher que le niveau travaillé');
+P.reset();
+console.log('OK — style impersonnel et calcul de la maîtrise contrôlés');
