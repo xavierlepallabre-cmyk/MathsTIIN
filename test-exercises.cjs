@@ -120,3 +120,10 @@ for (let i = 0; i < 3000; i++) {
 for (const x of ['', 'ABC', '0000000000', 'IIIIIIIIII', null]) if (Z.decode(x)) fail(`Code invalide accepté : ${x}`);
 if (refus < 2700) fail(`Fautes de frappe mal détectées : ${refus} / 3000`);
 console.log(`OK — ${ns} séries reproductibles, ${Math.round(refus / 30)} % des fautes de frappe d'un caractère refusées`);
+
+// ---- Probabilités et médianes : pas de tolérance qui validerait une réponse fausse ----
+for (let i = 0; i < 3000; i++) { const e = M.generate(14, 2 + i % 2);
+  if (/ne tombe pas|au moins un/.test(e.question) && (M.check(e, '1').ok || !M.check(e, String(e.answer)).ok)) fail(`Probabilité 1 acceptée : ${e.question}`);
+  if (/médiane/.test(e.question) && M.check(e, String(Math.floor(e.answer))).ok && !Number.isInteger(e.answer)) fail(`Médiane tronquée acceptée : ${e.question}`);
+}
+console.log('OK — réponses strictes en probabilités');

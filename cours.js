@@ -256,6 +256,25 @@
   exemple:{enonce:'Le débit de dose est de 160 µSv/h à 1 m d’une source ponctuelle. Quelle dose reçoit un intervenant placé à 2 m, derrière 1 CDA, pendant 30 min ?',etapes:['Distance : 160 ÷ 2² = 160 ÷ 4 = 40 µSv/h','Écran de 1 CDA : 40 ÷ 2 = 20 µSv/h','Durée : 30 min = 0,5 h','Dose = 20 × 0,5 = 10 µSv'],reponse:'10 µSv (contre 80 µSv à 1 m sans écran)'},
   piege:'Deux CDA n’arrêtent pas tout : la première divise par 2, la seconde divise encore par 2. Il reste un quart du débit, pas zéro. Même raisonnement pour deux périodes.',
   tiin:'La règle en 1/d² vaut pour une source ponctuelle. Près d’une longue tuyauterie, le débit diminue plus lentement, plutôt en 1/d. Une prévision se vérifie toujours par une mesure au poste de travail.'}
+ // 14 — Statistiques et probabilités
+ ,{accroche:'Résumer une série de mesures par quelques nombres, puis prévoir ce qui a des chances d’arriver. La statistique décrit ce qui a été mesuré ; la probabilité annonce ce qui est attendu.',
+  visuel:svg('0 0 600 250',`${arrowDefs}
+   <rect x="10" y="10" width="370" height="196" rx="10" class="cv-soft"/><rect x="394" y="10" width="196" height="196" rx="10" class="cv-soft"/>
+   <text x="195" y="34" text-anchor="middle" class="cv-tb">7 mesures rangées</text><text x="492" y="34" text-anchor="middle" class="cv-tb">Tirage au hasard</text>
+   <line x1="30" y1="120" x2="362" y2="120" class="cv-line"/>
+   ${[12,14,15,16,18,20,24].map(v=>`<circle cx="${50+(v-11)*22}" cy="120" r="${v===16?9:7}" class="${v===16?'cv-fill-accent':'cv-fill-brand'}"/><text x="${50+(v-11)*22}" y="146" text-anchor="middle" class="cv-small">${v}</text>`).join('')}
+   <line x1="160" y1="108" x2="160" y2="78" class="cv-line-thin"/><text x="154" y="72" text-anchor="end" class="cv-tb">médiane 16</text>
+   <line x1="182" y1="112" x2="182" y2="78" class="cv-read"/><text x="190" y="72" class="cv-tb">moyenne 17</text>
+   <line x1="76" y1="164" x2="332" y2="164" class="cv-arrow" marker-end="url(#cvArr)" marker-start="url(#cvArr)"/><text x="204" y="186" text-anchor="middle" class="cv-tb">étendue : 24 − 12 = 12</text>
+   ${Array.from({length:10},(_,i)=>`<circle cx="${432+(i%5)*30}" cy="${70+Math.floor(i/5)*34}" r="11" class="${i<2?'cv-fill-accent':'cv-brand2'}"/>`).join('')}
+   <text x="492" y="142" text-anchor="middle" class="cv-small">10 joints, 2 défectueux</text><text x="492" y="170" text-anchor="middle" class="cv-tb">P(défectueux) = 2/10</text><text x="492" y="192" text-anchor="middle" class="cv-tb">P(bon) = 1 − 0,2 = 0,8</text>
+   <text x="300" y="236" text-anchor="middle" class="cv-t">Une probabilité est toujours comprise entre 0 (impossible) et 1 (certain).</text>`,'Moyenne, médiane et étendue d’une série de mesures ; probabilité de tirer un joint défectueux'),
+  legende:'La moyenne tient compte de toutes les valeurs. La médiane partage la série rangée en deux moitiés.',
+  retenir:['Moyenne = somme des valeurs ÷ nombre de valeurs','Étendue = plus grande valeur − plus petite valeur','Fréquence = effectif ÷ effectif total','Probabilité = cas favorables ÷ cas possibles','Événement contraire : P(non A) = 1 − P(A)','A et B indépendants : P(A et B) = P(A) × P(B)'],
+  methode:['Compter les valeurs ou les cas possibles.','Pour une médiane, ranger d’abord dans l’ordre croissant.','Choisir l’opération : diviser pour une moyenne, une fréquence ou une probabilité ; multiplier pour « A et B » indépendants.','Contrôler : une moyenne est entre la plus petite et la plus grande valeur, une probabilité entre 0 et 1.'],
+  exemple:{enonce:'Cinq durées d’intervention, en minutes : 11 ; 8 ; 30 ; 9 ; 12. Calculer la moyenne, la médiane et l’étendue.',etapes:['Moyenne : (11 + 8 + 30 + 9 + 12) ÷ 5 = 70 ÷ 5 = 14 min','Série rangée : 8 ; 9 ; 11 ; 12 ; 30','Médiane : la 3ᵉ valeur, soit 11 min','Étendue : 30 − 8 = 22 min'],reponse:'Moyenne 14 min, médiane 11 min, étendue 22 min. La durée de 30 min tire la moyenne vers le haut.'},
+  piege:'Oublier de ranger les valeurs avant de chercher la médiane. Autre piège : pour « les deux tombent en panne », les probabilités se multiplient, elles ne s’additionnent pas.',
+  tiin:'Deux matériels redondants sont plus sûrs qu’un seul, mais le calcul P × P suppose des pannes indépendantes. Une cause commune (alimentation, inondation, erreur de réglage) peut toucher les deux en même temps.'}
  ];
  root.MathsCours=COURS;if(typeof module!=='undefined'&&module.exports)module.exports=COURS;
 })(globalThis);

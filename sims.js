@@ -160,6 +160,26 @@
     z.querySelector('#g').innerHTML=g;const n=j/T;
     z.querySelector('#out').innerHTML=`n = ${j} ÷ ${T} = ${nf(n,2)} période${n>=2?'s':''} → activité ÷ 2${Number.isInteger(n)?sup(n):`<sup>${nf(n,2)}</sup>`} = <b>${nf(f(j),1)} %</b> de l’activité de départ<br><span class="muted">Les points bleus marquent chaque période : l’activité y est divisée par 2.</span>`})};
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('active',x===b));+b.dataset.m?per():dose()});dose();
+ }},
+ // 14 — Statistiques et probabilités : valeur extrême / fréquence observée
+ {titre:'Modifier une mesure ou simuler des tirages, puis observer les résultats',mount(el){
+  el.innerHTML=`<div class="sim-toggle" role="group"><button type="button" data-m="0" class="active">Moyenne et médiane</button><button type="button" data-m="1">Fréquence et probabilité</button></div><div id="zone"></div>`;
+  const z=el.querySelector('#zone');
+  const serie=()=>{z.innerHTML=`<div class="sim-ctls">${slider('x','Dernière mesure :',0,60,1,18)}</div><svg class="cv sim-svg" viewBox="0 0 600 150" id="g"></svg><div class="sim-result" id="out"></div>`;
+   const fixe=[12,14,15,17];wire(z,['x'],({x})=>{const v=[...fixe,x].sort((a,b)=>a-b),m=v.reduce((s,y)=>s+y,0)/5,md=v[2],X=y=>30+y*9;let g=arr+`<line x1="30" y1="95" x2="580" y2="95" class="cv-line"/>`;
+    for(let y=0;y<=60;y+=10)g+=`<line x1="${X(y)}" y1="89" x2="${X(y)}" y2="101" class="cv-line"/><text x="${X(y)}" y="122" text-anchor="middle" class="cv-small">${y}</text>`;
+    for(const y of fixe)g+=`<circle cx="${X(y)}" cy="95" r="7" class="cv-fill-brand"/>`;g+=`<circle cx="${X(x)}" cy="95" r="9" class="cv-fill-accent"/>`;
+    g+=`<line x1="${X(m)}" y1="84" x2="${X(m)}" y2="42" class="cv-read"/><text x="${X(m)}" y="34" text-anchor="middle" class="cv-tb">moyenne ${nf(m,1)}</text><path d="M${X(md)} 108 L${X(md)-7} 130 L${X(md)+7} 130 Z" class="cv-brand"/><text x="${X(md)}" y="145" text-anchor="middle" class="cv-tb">médiane ${nf(md)}</text>`;
+    z.querySelector('#g').innerHTML=g;z.querySelector('#out').innerHTML=`Série rangée : ${v.join(' ; ')}<br>Moyenne = ${v.reduce((s,y)=>s+y,0)} ÷ 5 = <b>${nf(m,1)}</b> · médiane = <b>${nf(md)}</b> · étendue = <b>${nf(v[4]-v[0])}</b><br><span class="muted">Une valeur extrême déplace la moyenne et l’étendue, très peu la médiane.</span>`})};
+  const freq=()=>{let suite=[];const neuf=()=>{suite=Array.from({length:1000},()=>Math.random())};neuf();
+   z.innerHTML=`<div class="sim-ctls">${slider('p','Probabilité :',0.05,0.95,0.05,0.2)}${slider('n','Nombre de tirages :',10,1000,10,50)}</div><svg class="cv sim-svg" viewBox="0 0 600 230" id="g"></svg><div class="sim-result" id="out"></div><div class="sim-actions"><button type="button" class="btn btn-ghost" id="re">Nouveaux tirages</button></div>`;
+   const X=k=>60+k*.51,Y=f=>200-f*170,draw=({p,n})=>{let c=0,pts=[];for(let k=1;k<=n;k++){if(suite[k-1]<p)c++;if(k<=60||k%5===0||k===n)pts.push(X(k)+','+Y(c/k).toFixed(1))}
+    let g=arr+`<line x1="60" y1="200" x2="585" y2="200" class="cv-line" marker-end="url(#sArrI)"/><line x1="60" y1="200" x2="60" y2="16" class="cv-line" marker-end="url(#sArrI)"/>`;
+    for(const f of [0,.25,.5,.75,1])g+=`<line x1="60" y1="${Y(f)}" x2="575" y2="${Y(f)}" class="cv-grid"/><text x="52" y="${Y(f)+4}" text-anchor="end" class="cv-small">${nf(f)}</text>`;for(let k=0;k<=1000;k+=200)g+=`<text x="${X(k)}" y="219" text-anchor="middle" class="cv-small">${k}</text>`;
+    g+=`<line x1="60" y1="${Y(p)}" x2="575" y2="${Y(p)}" class="cv-read"/><polyline points="${pts.join(' ')}" class="cv-curve" style="stroke-width:2.5"/><text x="70" y="14" class="cv-small">fréquence observée</text>`;
+    z.querySelector('#g').innerHTML=g;z.querySelector('#out').innerHTML=`${c} résultat${c>1?'s':''} favorable${c>1?'s':''} sur ${nf(n)} : fréquence = <b>${nf(c/n)}</b> · probabilité = <b>${nf(p)}</b><br><span class="muted">Plus le nombre de tirages est grand, plus la fréquence se stabilise près de la probabilité (trait pointillé).</span>`};
+   const q=wire(z,['p','n'],draw);z.querySelector('#re').onclick=()=>{neuf();draw({p:+q('p').value,n:+q('n').value})}};
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('active',x===b));+b.dataset.m?freq():serie()});serie();
  }}
 
  ];

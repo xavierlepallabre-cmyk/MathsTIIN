@@ -1,10 +1,16 @@
-# Maths TIIN v0.7.0
+# Maths TIIN v0.8.0
 
 Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
 ## Objectif
 
 Permettre un entraînement court, progressif et autonome sur les outils mathématiques réellement mobilisés en Bac Pro TIIN : calcul numérique, nombres relatifs, fractions, puissances de 10, conversions, proportionnalité, pourcentages, formules, équations, géométrie, Pythagore/trigonométrie et lecture de données.
+
+## Nouveautés v0.8.0
+
+- **Nouveau thème « Statistiques et probabilités »** : moyenne (simple et pondérée), médiane, étendue, fréquence, valeur aberrante, probabilité, événement contraire, événements indépendants. 16 modèles d'énoncés avec leurs erreurs classiques, fiche de cours, schéma à manipuler (valeur extrême, fréquence et probabilité) et 5 formats interactifs.
+- Les codes de série créés avec la v0.7.0 restent valables.
+- Mesures et probabilités de panne sont fictives.
 
 ## Nouveautés v0.7.0
 
@@ -61,11 +67,11 @@ Ajouts ciblés sur les questions les moins réussies du test de positionnement n
 
 ## Fonctionnement
 
-- 14 thèmes ;
+- 15 thèmes ;
 - 3 niveaux : base, calculs, environnement nucléaire ;
 - valeurs aléatoires pour éviter l'apprentissage par cœur ;
 - indices progressifs et correction détaillée ;
-- test de départ de 14 questions ;
+- test de départ de 15 questions ;
 - progression enregistrée uniquement dans `localStorage` ;
 - aucun compte, nom d'apprenti ou donnée distante ;
 - fonctionnement hors ligne après la première visite grâce au service worker ;

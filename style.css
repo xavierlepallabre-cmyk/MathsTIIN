@@ -205,3 +205,4 @@ body:has(#series:not(.hidden)) .tools-fab{position:absolute;bottom:auto;top:96px
 @media(max-width:980px){.sr-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.sr-show{grid-template-columns:minmax(0,1fr)}.sr-qrbox{max-width:260px;margin:0 auto;width:100%}.sr-big{flex-direction:column;justify-content:flex-start}.sr-big .sr-qr{width:min(86vw,60vh)}.sr-card{padding:16px}.sr-key li{padding-left:36px}}
 .sr-card .sim-actions,.sr-card .pb-tags+.sim-actions{margin-top:18px}
+.sim-result+.sim-actions{margin-top:14px}
