@@ -127,3 +127,21 @@ for (let i = 0; i < 3000; i++) { const e = M.generate(14, 2 + i % 2);
   if (/médiane/.test(e.question) && M.check(e, String(Math.floor(e.answer))).ok && !Number.isInteger(e.answer)) fail(`Médiane tronquée acceptée : ${e.question}`);
 }
 console.log('OK — réponses strictes en probabilités');
+
+// ---- Accueil évolutif ----
+const A = require('./paliers.js'), couverts = A.PALIERS.flatMap(p => p.themes).sort((a, b) => a - b);
+if (couverts.join() !== M.THEMES.map((_, i) => i).join()) fail('Chaque thème doit être dans un palier et un seul');
+P.reset(); const reussir = (i, l = 1) => { let k = 0; while (P.theme(i).lv[l - 1] < 60 && k++ < 50) P.record(i, l, true); };
+if (A.action().type !== 'test' || A.stage() !== 0 || A.activites().join() !== 'series') fail('Accueil de départ incorrect');
+P.record(1, 1, true); let ac = A.action(); if (ac.type !== 'theme' || ac.theme !== 1) fail('Le thème déjà commencé doit être proposé d’abord');
+A.PALIERS[0].themes.forEach(i => reussir(i)); if (A.stage() !== 1 || !P.news() || !A.activites().includes('warmup')) fail('Passage au palier 2 non détecté');
+P.seen(); if (P.news()) fail('Annonce répétée'); for (let i = 0; i < 9; i++) P.record(0, 1, false); if (A.stage() !== 1) fail('Un palier atteint ne doit pas être perdu');
+A.PALIERS[1].themes.concat(A.PALIERS[2].themes).forEach(i => reussir(i)); if (A.stage() !== 3 || A.action().type !== 'probleme') fail('Le problème complet doit être proposé au palier 4');
+P.problemDone(); if (A.action().type !== 'theme') fail('Après un problème, retour aux thèmes');
+for (let g = 0; g < 400 && A.action().type === 'theme'; g++) { const x = A.action(); P.record(x.theme, x.level, true); } if (A.action().type !== 'probleme' || A.stage() !== 4) fail('Fin de parcours incohérente');
+P.reset(); const okT = A.PALIERS[0].themes; P.diagnostic({ score: 4, total: 15, themes: M.ORDER, byTheme: M.ORDER.map(i => okT.includes(i)) });
+if (A.stage() !== 1 || A.action().theme !== 3) fail('Un palier réussi au test de départ doit être passé');
+P.reset(); P.diagnostic({ score: 13, total: 13, byTheme: Array(13).fill(true) }); if (A.stage() !== 0) fail('Ancien test sans thèmes : ne pas interpréter'); P.reset();
+if (A.stage() !== 0 || P.news()) fail('Remise à zéro incomplète');
+console.log('OK — accueil évolutif contrôlé');
+P.reset(); M.THEMES.forEach((_, i) => { if (A.PALIERS[0].themes.includes(i)) for (let k = 0; k < 9; k++) P.record(i, 1, true); }); A.stage(); if (P.news()) fail('Pas d’annonce au premier affichage d’une progression existante'); P.reset();

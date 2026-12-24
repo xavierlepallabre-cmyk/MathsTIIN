@@ -206,3 +206,20 @@ body:has(#series:not(.hidden)) .tools-fab{position:absolute;bottom:auto;top:96px
 @media(max-width:760px){.sr-show{grid-template-columns:minmax(0,1fr)}.sr-qrbox{max-width:260px;margin:0 auto;width:100%}.sr-big{flex-direction:column;justify-content:flex-start}.sr-big .sr-qr{width:min(86vw,60vh)}.sr-card{padding:16px}.sr-key li{padding-left:36px}}
 .sr-card .sim-actions,.sr-card .pb-tags+.sim-actions{margin-top:18px}
 .sim-result+.sim-actions{margin-top:14px}
+/* v0.9.0 — accueil évolutif */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-areas:"next paliers" "extra paliers";grid-template-rows:auto 1fr;gap:18px;align-items:start}
+.home-next{grid-area:next}.paliers{grid-area:paliers;display:grid;gap:10px}.home-extra{grid-area:extra}
+#parcours .home-head{margin-bottom:18px}
+.next-card{padding:22px;border:2px solid var(--primary)}.next-card h2{font-size:24px;margin:4px 0}.next-card p:not(.tag){margin:0 0 16px;color:var(--muted)}.next-actions{display:flex;flex-wrap:wrap;gap:10px}.next-actions .btn{min-height:46px}
+.stage-news{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ok-soft);border:1px solid var(--ok-line);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px}.stage-news[hidden],.defi-card[hidden]{display:none}.stage-news button{flex:none;min-height:40px}
+.palier{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}.palier.encours{border-color:var(--primary)}
+.palier h2{margin:0;font-size:inherit}.palier h2 button{appearance:none;width:100%;display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 18px;border:0;background:none;color:var(--ink);font:700 16px var(--font);text-align:left;cursor:pointer}
+.palier-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-size:15px}.palier.encours .palier-num{background:var(--primary);color:#fff}.palier.acquis .palier-num{background:var(--ok-soft);color:var(--ok)}
+.palier-nom{flex:1;min-width:0}.palier-nom small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.palier-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0}.palier h2 button[aria-expanded=true] .palier-chev{transform:rotate(-135deg);margin-top:4px}
+.palier-row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}.palier-row .theme-icon{flex:none}.palier-th{flex:1;min-width:0}.palier-act{display:flex;align-items:center;gap:6px;flex:none}.palier-act button{min-height:42px}
+.home .defis{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}.home .defi-card{padding:12px 16px;box-shadow:none}.home-more{display:flex;flex-wrap:wrap;gap:10px}.home-more .btn{flex:1}
+@media(max-width:980px){.home{grid-template-columns:minmax(0,1fr);grid-template-areas:"next" "paliers" "extra";grid-template-rows:none;gap:14px}}
+.home .link-soft{appearance:none;border:0;background:none;color:var(--brand-text);font:600 14px var(--font);padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.home .defi-ico{flex:none}.home-more .btn[hidden]{display:none}
+body:has(#parcours:not(.hidden)) .tools-fab{position:absolute;bottom:auto;top:96px}
+@media(max-width:620px){.next-card{padding:16px}.next-card h2{font-size:21px}.next-actions .btn{flex:1}.palier h2 button{padding:8px 14px}.palier-row{gap:8px;padding:10px 14px}.palier-row .theme-icon{display:none}.palier-row .lv-row{gap:6px}.palier-th b{font-size:14.5px;line-height:1.25;display:block}.palier-act{gap:2px}.palier-act .btn{padding:0 12px}.home .link-soft{padding:0 8px}.home .defi-card{flex-wrap:nowrap}.home .defi-card .btn{width:auto}#parcours .page-head h1{padding-right:64px}}

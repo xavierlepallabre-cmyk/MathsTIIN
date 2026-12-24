@@ -1,10 +1,18 @@
-# Maths TIIN v0.8.0
+# Maths TIIN v0.9.0
 
 Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
 ## Objectif
 
 Permettre un entraînement court, progressif et autonome sur les outils mathématiques réellement mobilisés en Bac Pro TIIN : calcul numérique, nombres relatifs, fractions, puissances de 10, conversions, proportionnalité, pourcentages, formules, équations, géométrie, Pythagore/trigonométrie et lecture de données.
+
+## Nouveautés v0.9.0
+
+- **Accueil évolutif** (`paliers.js`) : une seule action conseillée, puis quatre paliers repliables. Seul le palier en cours est ouvert.
+- Un thème est acquis à 60 % au niveau 1, ou s'il est réussi au dernier test de départ. Un palier est acquis quand tous ses thèmes le sont ; il le reste ensuite.
+- Activités affichées peu à peu : séries, puis échauffement (palier 2), calcul mental (palier 3), problèmes complets (palier 4).
+- **Rien n'est verrouillé** : les menus Exercices et Cours restent complets, et « Tout afficher » montre tout l'accueil (choix gardé sur l'appareil).
+- L'accueil suit la progression enregistrée sur l'appareil.
 
 ## Nouveautés v0.8.0
 

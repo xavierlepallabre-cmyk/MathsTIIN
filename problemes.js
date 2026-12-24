@@ -136,7 +136,7 @@
  function fb(ok,m){const f=$('#pbFb');f.className='feedback '+(ok?'ok':'bad');f.textContent=m;f.hidden=false}
  // alone : réussie du premier coup et sans aide
  function end(alone,m,good=alone){res.push(alone);fb(good,m);const h=$('.help-actions'),f=$('form');if(h)h.hidden=true;const hb=$('#pbHintBox');if(hb)hb.hidden=true;if(f)f.hidden=true;$('#pbNext').hidden=false;$('#pbNext').scrollIntoView({block:'nearest'})}
- function synth(){const n=res.filter(Boolean).length,u=uses(p);
+ function synth(){progress.problemDone();const n=res.filter(Boolean).length,u=uses(p);
   box.innerHTML=`<article class="card pb-synth"><p class="tag">Synthèse</p><h2>${p.titre}</h2><p class="pb-bilan">${p.bilan}</p>
    <h3>Résultats</h3><dl class="pb-data">${p.qs.map((q,i)=>`<div><dt>${q.lab}</dt><dd>${val(q)} <small class="${res[i]?'ok':'bad'}">${res[i]?'sans aide':'à revoir'}</small></dd></div>`).join('')}</dl>
    <h3>Le lien avec le métier</h3><p>${p.lien}</p>
