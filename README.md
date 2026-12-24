@@ -1,10 +1,15 @@
-# Maths TIIN v0.4.5
+# Maths TIIN v0.5.0
 
 Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
 ## Objectif
 
 Permettre un entraînement court, progressif et autonome sur les outils mathématiques réellement mobilisés en Bac Pro TIIN : calcul numérique, nombres relatifs, fractions, puissances de 10, conversions, proportionnalité, pourcentages, formules, équations, géométrie, Pythagore/trigonométrie et lecture de données.
+
+## Nouveautés v0.5.0
+
+- **Explication de l'erreur** : chaque énoncé de calcul connaît ses erreurs classiques (diamètre à la place du rayon, unité oubliée, produit en croix inversé…). À défaut, l'application repère un signe inversé, un facteur 10, 100, 1 000…, un facteur 60 ou un arrondi trop précoce. Dans `exercises.js`, ces pièges sont dans `tr:[[valeur fausse, message]]`.
+- **Problèmes complets** (`problemes.js`) : 8 situations professionnelles en 4 questions enchaînées, avec indices, corrections et page de synthèse reliant les maths au métier. Toutes les valeurs, seuils et objectifs sont fictifs. Chaque réponse compte au niveau 3 du thème concerné.
 
 ## Corrections v0.4.5
 

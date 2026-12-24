@@ -67,3 +67,39 @@ const before = P.theme(2).lv.slice(); P.record(2, 2, false);
 if (!(P.theme(2).lv[1] < before[1]) || P.theme(2).lv[0] !== before[0]) fail('Une erreur ne doit toucher que le niveau travaillé');
 P.reset();
 console.log('OK — style impersonnel et calcul de la maîtrise contrôlés');
+
+// ---- Explication des erreurs ----
+let pieges = 0;
+for (let t = 0; t < M.THEMES.length; t++) for (let l = 1; l <= 3; l++) for (let i = 0; i < 200; i++) {
+  const e = M.generate(t, l);
+  if (!e.tr.length) fail(`Aucune erreur classique prévue : ${e.question}`);
+  for (const [v, m] of e.tr) {
+    if (!m || /undefined|NaN|\$\{/.test(m) || TU.test(m)) fail(`Message d'erreur invalide t${t} l${l} : ${m}`);
+    if (!Number.isFinite(v)) continue;
+    const r = M.check(e, String(v)); pieges++;
+    if (!r.ok && !r.why) fail(`Erreur classique non expliquée t${t} l${l} : ${e.question} → ${v}`);
+  }
+}
+const gen = { answer: 12.5, exact: false, unit: 'min', question: '' };
+if (!/signe/.test(M.check(gen, '-12,5').why) || !/10 fois/.test(M.check(gen, '125').why) || !/60 fois/.test(M.check(gen, '750').why)) fail('Fautes générales non reconnues');
+if (M.check(gen, '40').why) fail('Une erreur inconnue ne doit pas recevoir d’explication inventée');
+
+// ---- Problèmes complets ----
+const PBS = require('./problemes.js'); let np = 0;
+for (let i = 0; i < PBS.PB.length; i++) { const seen = new Set();
+  for (let j = 0; j < 400; j++) {
+    const p = PBS.generate(i); np++;
+    if (/undefined|NaN|Infinity|\$\{/.test(JSON.stringify(p)) || TU.test(JSON.stringify([p.ctx, p.bilan, p.lien, p.qs.map(q => [q.question, q.q, q.hints, q.correction, q.why])]))) fail(`Problème cassé ${i} : ${JSON.stringify(p).slice(0, 400)}`);
+    if (p.qs.length !== 4 || !p.bilan || !p.lien) fail(`Problème incomplet ${i}`);
+    for (const q of p.qs) {
+      if (q.opts) { if (!(q.ok >= 0 && q.ok < q.opts.length)) fail(`Aucun choix correct, problème ${i} : ${p.ctx}`); seen.add(q.lab + q.ok); continue; }
+      if (!M.check(q, String(q.answer)).ok) fail(`Bonne réponse refusée, problème ${i} : ${q.question}`);
+      // le résultat écrit dans la correction doit être accepté
+      const nums = q.correction.replace(/[\s\u202f\u00a0](?=\d{3})/g, '').match(/−?\d+(?:,\d+)?(?: ?× ?10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g) || [];
+      if (q.unit !== 'Bq' && !nums.some(x => M.check(q, x).ok)) fail(`Correction incohérente, problème ${i} : ${q.correction} (attendu ${q.answer})`);
+      for (const [v] of q.tr) if (Number.isFinite(v) && !M.check(q, String(v)).ok && !M.check(q, String(v)).why) fail(`Piège non expliqué, problème ${i}`);
+    }
+  }
+  if (seen.size < 2) fail(`Problème ${i} : la décision est toujours la même`);
+}
+console.log(`OK — ${pieges} erreurs classiques et ${np} problèmes complets contrôlés`);
