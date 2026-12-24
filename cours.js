@@ -234,6 +234,28 @@
   piege:'0,75 n’est pas plus grand que 0,8 : on compare 0,75 et 0,80 (75 centièmes < 80 centièmes). Et 0,7 ne s’écrit pas 0/7 : c’est 7/10.',
   tiin:'Un radiamètre à aiguille gradué de 10 en 10 µSv/h, avec 5 intervalles entre deux valeurs, se lit de 2 en 2 µSv/h. Une erreur de lecture de graduation fausse directement l’estimation de dose de l’intervention.'}
 
+ // 13 — Radioprotection
+ ,{accroche:'Trois moyens de réduire la dose : moins de temps, plus de distance, un écran. Chacun suit une règle de calcul différente. S’y ajoute la décroissance : une source perd la moitié de son activité à chaque période.',
+  visuel:svg('0 0 600 250',`${arrowDefs}
+   <rect x="10" y="10" width="184" height="190" rx="10" class="cv-soft"/><rect x="208" y="10" width="184" height="190" rx="10" class="cv-soft"/><rect x="406" y="10" width="184" height="190" rx="10" class="cv-soft"/>
+   <text x="102" y="34" text-anchor="middle" class="cv-tb">Temps</text><text x="300" y="34" text-anchor="middle" class="cv-tb">Distance</text><text x="498" y="34" text-anchor="middle" class="cv-tb">Écran</text>
+   <line x1="34" y1="150" x2="182" y2="150" class="cv-line"/><rect x="48" y="126" width="30" height="24" class="cv-brand2"/><rect x="92" y="102" width="30" height="48" class="cv-brand2"/><rect x="136" y="54" width="30" height="96" class="cv-brand"/>
+   <text x="63" y="167" text-anchor="middle" class="cv-small">1 h</text><text x="107" y="167" text-anchor="middle" class="cv-small">2 h</text><text x="151" y="167" text-anchor="middle" class="cv-small">4 h</text>
+   <text x="102" y="190" text-anchor="middle" class="cv-tb">Dose = Ḋ × t</text>
+   <circle cx="226" cy="100" r="7" class="cv-fill-accent"/><line x1="236" y1="100" x2="384" y2="100" class="cv-line-thin"/>
+   ${[[1,'100'],[2,'25'],[3,'11']].map(([k,v])=>`<path d="M${226+k*46-6} ${100-16-k*8} Q${226+k*46+6} 100 ${226+k*46-6} ${100+16+k*8}" class="cv-arrow-a"/><text x="${226+k*46}" y="${100-22-k*8}" text-anchor="middle" class="cv-tb">${v}</text><text x="${226+k*46}" y="158" text-anchor="middle" class="cv-small">${k} m</text>`).join('')}
+   <text x="300" y="190" text-anchor="middle" class="cv-tb">Ḋ divisé par d²</text>
+   ${[0,1,2].map(i=>`<rect x="${450+i*42}" y="52" width="12" height="96" class="cv-brand2"/>`).join('')}
+   ${[['80',430],['40',477],['20',519],['10',563]].map(([v,x])=>`<text x="${x}" y="106" text-anchor="middle" class="cv-tb">${v}</text>`).join('')}
+   <text x="498" y="167" text-anchor="middle" class="cv-small">3 CDA : ÷ 2 ÷ 2 ÷ 2</text><text x="498" y="190" text-anchor="middle" class="cv-tb">Ḋ divisé par 2ⁿ</text>
+   <text x="300" y="224" text-anchor="middle" class="cv-t">Période radioactive T : l’activité est divisée par 2 à chaque période.</text>
+   <text x="300" y="244" text-anchor="middle" class="cv-small">Débits de dose en µSv/h, valeurs d’exemple. Distance : source ponctuelle.</text>`,'Trois moyens de réduire la dose : temps, distance, écran'),
+  legende:'Doubler la distance divise le débit de dose par 4. Ajouter une couche de demi-atténuation (CDA) le divise par 2.',
+  retenir:['Dose = Ḋ × t   (µSv = µSv/h × h)','Source ponctuelle : Ḋ₁ × d₁² = Ḋ₂ × d₂²','Écran de n CDA : Ḋ = Ḋ₀ ÷ 2ⁿ','n périodes : A = A₀ ÷ 2ⁿ   avec   n = t ÷ T'],
+  methode:['Repérer ce qui change : le temps, la distance, l’écran ou l’âge de la source.','Choisir la règle : × t, ÷ d², ÷ 2 par CDA, ÷ 2 par période.','Mettre les unités d’accord : durée en heures si le débit est en µSv/h.','Contrôler le sens : plus loin, derrière un écran ou plus tard, le résultat doit diminuer.'],
+  exemple:{enonce:'Le débit de dose est de 160 µSv/h à 1 m d’une source ponctuelle. Quelle dose reçoit un intervenant placé à 2 m, derrière 1 CDA, pendant 30 min ?',etapes:['Distance : 160 ÷ 2² = 160 ÷ 4 = 40 µSv/h','Écran de 1 CDA : 40 ÷ 2 = 20 µSv/h','Durée : 30 min = 0,5 h','Dose = 20 × 0,5 = 10 µSv'],reponse:'10 µSv (contre 80 µSv à 1 m sans écran)'},
+  piege:'Deux CDA n’arrêtent pas tout : la première divise par 2, la seconde divise encore par 2. Il reste un quart du débit, pas zéro. Même raisonnement pour deux périodes.',
+  tiin:'La règle en 1/d² vaut pour une source ponctuelle. Près d’une longue tuyauterie, le débit diminue plus lentement, plutôt en 1/d. Une prévision se vérifie toujours par une mesure au poste de travail.'}
  ];
  root.MathsCours=COURS;if(typeof module!=='undefined'&&module.exports)module.exports=COURS;
 })(globalThis);

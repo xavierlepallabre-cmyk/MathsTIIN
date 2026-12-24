@@ -140,6 +140,26 @@
    q('g').innerHTML=g;const frac=a===0&&b===1?` = ${k}/${n}`:'';
    q('out').innerHTML=`Une graduation = (${nf(b)} − ${nf(a)}) ÷ ${n} = <b>${nf(gr,4)}</b><br>A = ${nf(a)} + ${k} × ${nf(gr,4)} = <b>${nf(v,4)}</b>${frac}`};
   ['sc','n','k'].forEach(id=>q(id).addEventListener('input',up));up();
+ }} ,// 13 — Radioprotection : distance, écran, temps / décroissance
+ {titre:'Agir sur la distance, l’écran et la durée, puis observer la dose',mount(el){
+  el.innerHTML=`<div class="sim-toggle" role="group"><button type="button" data-m="0" class="active">Distance · écran · temps</button><button type="button" data-m="1">Période radioactive</button></div><div id="zone"></div>`;
+  const z=el.querySelector('#zone');
+  const dose=()=>{z.innerHTML=`<div class="sim-ctls">${slider('d','Distance :',0.5,5,0.5,1,'m')}${slider('n','Écran :',0,5,1,0,'CDA')}${slider('t','Durée :',5,120,5,60,'min')}</div><svg class="cv sim-svg" viewBox="0 0 600 180" id="g"></svg><div class="sim-result" id="out"></div>`;
+   wire(z,['d','n','t'],({d,n,t})=>{const D0=160,Dd=D0/(d*d),D=Dd/2**n,S=D*t/60,X=x=>50+x*100;let g=arr+`<line x1="50" y1="120" x2="580" y2="120" class="cv-line"/>`;
+    for(let x=0;x<=5;x++)g+=`<line x1="${X(x)}" y1="114" x2="${X(x)}" y2="126" class="cv-line"/><text x="${X(x)}" y="144" text-anchor="middle" class="cv-small">${x} m</text>`;
+    g+=`<circle cx="50" cy="80" r="10" class="cv-fill-accent"/><text x="62" y="58" text-anchor="end" class="cv-small">source</text>`;
+    for(let i=0;i<n;i++)g+=`<rect x="${68+i*5}" y="42" width="4" height="76" class="cv-brand2"/>`;
+    g+=`<line x1="${72+n*5}" y1="80" x2="${Math.max(X(d)-16,74+n*5)}" y2="80" class="cv-arrow-a" marker-end="url(#sArr)" style="opacity:${Math.max(.25,Math.min(1,D/80))}"/><circle cx="${X(d)}" cy="66" r="9" class="cv-fill-brand"/><path d="M${X(d)-11} 118 L${X(d)-8} 80 L${X(d)+8} 80 L${X(d)+11} 118 Z" class="cv-brand"/><text x="${X(d)}" y="48" text-anchor="middle" class="cv-tb">${nf(D,1)} µSv/h</text><text x="300" y="172" text-anchor="middle" class="cv-small">Source ponctuelle fictive : 160 µSv/h à 1 m sans écran</text>`;
+    z.querySelector('#g').innerHTML=g;
+    z.querySelector('#out').innerHTML=`Distance : 160 ÷ ${nf(d)}² = ${nf(Dd,1)} µSv/h${n?` · écran : ÷ ${2**n} = ${nf(D,1)} µSv/h`:''}<br>Dose = ${nf(D,1)} × ${nf(t/60,2)} h = <b>${nf(S,1)} µSv</b> <span class="muted">(1 h à 1 m sans écran : 160 µSv)</span>`})};
+  const per=()=>{z.innerHTML=`<div class="sim-ctls">${slider('T','Période T :',2,10,1,5,'jours')}${slider('j','Temps écoulé :',0,30,1,10,'jours')}</div><svg class="cv sim-svg" viewBox="0 0 600 240" id="g"></svg><div class="sim-result" id="out"></div>`;
+   wire(z,['T','j'],({T,j})=>{const X=x=>60+x*17,Y=y=>210-y*1.9,f=x=>100*2**(-x/T);let g=arr+`<line x1="60" y1="210" x2="585" y2="210" class="cv-line" marker-end="url(#sArrI)"/><line x1="60" y1="210" x2="60" y2="12" class="cv-line" marker-end="url(#sArrI)"/>`;
+    for(let x=0;x<=30;x+=5)g+=`<text x="${X(x)}" y="228" text-anchor="middle" class="cv-small">${x} j</text>`;for(const y of [25,50,75,100])g+=`<line x1="60" y1="${Y(y)}" x2="575" y2="${Y(y)}" class="cv-grid"/><text x="52" y="${Y(y)+4}" text-anchor="end" class="cv-small">${y}</text>`;
+    g+=`<polyline points="${Array.from({length:61},(_,i)=>X(i/2)+','+Y(f(i/2))).join(' ')}" class="cv-curve"/>`;for(let k=1;k*T<=30;k++)g+=`<circle cx="${X(k*T)}" cy="${Y(f(k*T))}" r="4" class="cv-fill-brand"/>`;
+    g+=`<line x1="${X(j)}" y1="210" x2="${X(j)}" y2="${Y(f(j))}" class="cv-read"/><line x1="60" y1="${Y(f(j))}" x2="${X(j)}" y2="${Y(f(j))}" class="cv-read"/><circle cx="${X(j)}" cy="${Y(f(j))}" r="7" class="cv-fill-accent"/><text x="70" y="12" class="cv-small">activité (% du départ)</text>`;
+    z.querySelector('#g').innerHTML=g;const n=j/T;
+    z.querySelector('#out').innerHTML=`n = ${j} ÷ ${T} = ${nf(n,2)} période${n>=2?'s':''} → activité ÷ 2${Number.isInteger(n)?sup(n):`<sup>${nf(n,2)}</sup>`} = <b>${nf(f(j),1)} %</b> de l’activité de départ<br><span class="muted">Les points bleus marquent chaque période : l’activité y est divisée par 2.</span>`})};
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('active',x===b));+b.dataset.m?per():dose()});dose();
  }}
 
  ];

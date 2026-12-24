@@ -59,7 +59,10 @@
   {n:'Vitesse',f:'v = d ÷ t',v:{v:['m/s'],d:['m'],t:['s']},s:{v:x=>x.d/x.t,d:x=>x.v*x.t,t:x=>x.d/x.v}},
   {n:'Cuve cylindrique',f:'V = π × (D ÷ 2)² × h',v:{V:['m³'],D:['m'],h:['m']},s:{V:x=>Math.PI*(x.D/2)**2*x.h,D:x=>2*Math.sqrt(x.V/(Math.PI*x.h)),h:x=>x.V/(Math.PI*(x.D/2)**2)}},
   {n:'Pythagore',f:'c² = a² + b²',v:{c:['m'],a:['m'],b:['m']},s:{c:x=>Math.hypot(x.a,x.b),a:x=>Math.sqrt(x.c**2-x.b**2),b:x=>Math.sqrt(x.c**2-x.a**2)}},
-  {n:'Pourcentage d’évolution',f:'t = (Vf − Vi) ÷ Vi × 100',v:{t:['%'],Vi:[''],Vf:['']},s:{t:x=>(x.Vf-x.Vi)/x.Vi*100,Vi:x=>x.Vf/(1+x.t/100),Vf:x=>x.Vi*(1+x.t/100)}}
+  {n:'Pourcentage d’évolution',f:'t = (Vf − Vi) ÷ Vi × 100',v:{t:['%'],Vi:[''],Vf:['']},s:{t:x=>(x.Vf-x.Vi)/x.Vi*100,Vi:x=>x.Vf/(1+x.t/100),Vf:x=>x.Vi*(1+x.t/100)}},
+  {n:'Distance (source ponctuelle)',f:'Ḋ₁ × d₁² = Ḋ₂ × d₂²',v:{'Ḋ₂':['µSv/h'],'Ḋ₁':['µSv/h'],'d₁':['m'],'d₂':['m']},s:{'Ḋ₂':x=>x['Ḋ₁']*x['d₁']**2/x['d₂']**2,'Ḋ₁':x=>x['Ḋ₂']*x['d₂']**2/x['d₁']**2,'d₂':x=>x['d₁']*Math.sqrt(x['Ḋ₁']/x['Ḋ₂']),'d₁':x=>x['d₂']*Math.sqrt(x['Ḋ₂']/x['Ḋ₁'])}},
+  {n:'Écran (e et CDA en mm)',f:'Ḋ = Ḋ₀ ÷ 2^(e ÷ CDA)',v:{'Ḋ':['µSv/h'],'Ḋ₀':['µSv/h'],e:['mm'],CDA:['mm']},s:{'Ḋ':x=>x['Ḋ₀']/2**(x.e/x.CDA),'Ḋ₀':x=>x['Ḋ']*2**(x.e/x.CDA),e:x=>x.CDA*Math.log2(x['Ḋ₀']/x['Ḋ']),CDA:x=>x.e/Math.log2(x['Ḋ₀']/x['Ḋ'])}},
+  {n:'Décroissance (t et T : même unité)',f:'A = A₀ ÷ 2^(t ÷ T)',v:{A:['MBq'],'A₀':['MBq'],t:['jours'],T:['jours']},s:{A:x=>x['A₀']/2**(x.t/x.T),'A₀':x=>x.A*2**(x.t/x.T),t:x=>x.T*Math.log2(x['A₀']/x.A),T:x=>x.t/Math.log2(x['A₀']/x.A)}}
  ];
  const drawer=$('#toolsDrawer');let toolTab='conv',fi=0,cible=null;
  const parse=v=>MathsExercises.parse(v);
@@ -77,7 +80,7 @@
    ${keys.filter(k=>k!==cible).map(k=>`<label class="form-in"><span>${k}</span><input data-in="${k}" inputmode="decimal" placeholder="valeur"><em>${F.v[k][0]}</em></label>`).join('')}
    <div class="tool-result" id="formR">—</div>`;
    $('#formSel').onchange=e=>{fi=+e.target.value;cible=null;renderTools()};$$('#toolsBody [data-k]').forEach(b=>b.onclick=()=>{cible=b.dataset.k;renderTools()});
-   const upd=()=>{const x={};let okAll=true;$$('#toolsBody [data-in]').forEach(i=>{const v=parse(i.value);x[i.dataset.in]=v;if(!Number.isFinite(v))okAll=false});const r=okAll?F.s[cible](x):NaN;$('#formR').innerHTML=Number.isFinite(r)?`${cible} = <b>${nf(r,4)}</b> ${F.v[cible][0]}`:'Remplir les deux valeurs connues.'};
+   const upd=()=>{const x={};let okAll=true;$$('#toolsBody [data-in]').forEach(i=>{const v=parse(i.value);x[i.dataset.in]=v;if(!Number.isFinite(v))okAll=false});const r=okAll?F.s[cible](x):NaN;$('#formR').innerHTML=Number.isFinite(r)?`${cible} = <b>${nf(r,4)}</b> ${F.v[cible][0]}`:'Remplir les valeurs connues.'};
    $$('#toolsBody [data-in]').forEach(i=>{i.addEventListener('input',upd);MathKeys.attach(i,{after:i.closest('.form-in')})});upd()}}
  $('#toolsBtn').onclick=()=>{drawer.hidden=!drawer.hidden;$('#toolsBtn').setAttribute('aria-expanded',String(!drawer.hidden));if(!drawer.hidden)renderTools()};
  $('#closeTools').onclick=()=>{drawer.hidden=true;$('#toolsBtn').setAttribute('aria-expanded','false')};
