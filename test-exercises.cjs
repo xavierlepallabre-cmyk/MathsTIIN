@@ -103,3 +103,20 @@ for (let i = 0; i < PBS.PB.length; i++) { const seen = new Set();
   if (seen.size < 2) fail(`Problème ${i} : la décision est toujours la même`);
 }
 console.log(`OK — ${pieges} erreurs classiques et ${np} problèmes complets contrôlés`);
+
+// ---- Séries ----
+const Z = require('./series.js'); let ns = 0, refus = 0;
+for (let i = 0; i < 3000; i++) {
+  const R = n => Math.floor(Math.random() * n), pickSet = (n) => { const a = Array.from({ length: n }, (_, j) => j).filter(() => R(2)); return a.length ? a : [R(n)]; };
+  const s = { themes: pickSet(M.THEMES.length), levels: pickSet(3).map(x => x + 1), n: [5, 10, 15, 20][R(4)], aide: !!R(2), diff: !!R(2), seed: R(65536) };
+  const c = Z.encode(s); if (c.length !== 10) fail(`Code de série trop long : ${c}`);
+  if (JSON.stringify(Z.decode(Z.pretty(c).toLowerCase())) !== JSON.stringify(s)) fail(`Code de série mal relu : ${c}`);
+  if (i < 600) { const save = Math.random, a = Z.build(s, 7); Math.random = () => fail('Tirage non reproductible dans une série'); const b = Z.build(Z.decode(c), 7); Math.random = save; ns++;
+    if (JSON.stringify(a) !== JSON.stringify(b) || a.length !== s.n) fail(`Série non reproductible : ${c}`);
+    if (s.diff && JSON.stringify(a) === JSON.stringify(Z.build(s, 8))) fail(`Variantes identiques : ${c}`);
+    if (s.themes.length <= s.n && new Set(a.map(e => e.theme)).size !== s.themes.length) fail(`Thème oublié : ${c}`); }
+  const k = R(10), bad = c.slice(0, k) + (c[k] === 'A' ? 'B' : 'A') + c.slice(k + 1); if (!Z.decode(bad)) refus++;
+}
+for (const x of ['', 'ABC', '0000000000', 'IIIIIIIIII', null]) if (Z.decode(x)) fail(`Code invalide accepté : ${x}`);
+if (refus < 2700) fail(`Fautes de frappe mal détectées : ${refus} / 3000`);
+console.log(`OK — ${ns} séries reproductibles, ${Math.round(refus / 30)} % des fautes de frappe d'un caractère refusées`);

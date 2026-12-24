@@ -1,10 +1,18 @@
-# Maths TIIN v0.6.0
+# Maths TIIN v0.7.0
 
 Petite PWA d'entraînement en mathématiques pour les apprentis de Bac Pro TIIN.
 
 ## Objectif
 
 Permettre un entraînement court, progressif et autonome sur les outils mathématiques réellement mobilisés en Bac Pro TIIN : calcul numérique, nombres relatifs, fractions, puissances de 10, conversions, proportionnalité, pourcentages, formules, équations, géométrie, Pythagore/trigonométrie et lecture de données.
+
+## Nouveautés v0.7.0
+
+- **Séries** (`series.js`) : l'enseignant choisit thèmes, niveaux, nombre de questions, aide ou non, mêmes valeurs ou valeurs différentes. Un QR code et un code de 10 caractères donnent la série à tout le groupe. Corrigé disponible sur l'appareil qui a préparé la série.
+- Le code contient toute la série : aucun serveur, aucun nom, aucun résultat transmis. Fonctionne sans Internet si l'application est déjà installée ou déjà ouverte une fois sur l'appareil.
+- Reprise après une coupure (même onglet), bilan à montrer ou à copier.
+- **Important** : si les énoncés de `exercises.js` changent, augmenter `GEN` dans `series.js`. Les anciens codes sont alors refusés au lieu de donner d'autres questions.
+- QR code : bibliothèque [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 de Kazuhiko Arase, licence MIT (`qrcode.js`).
 
 ## Nouveautés v0.6.0
 
